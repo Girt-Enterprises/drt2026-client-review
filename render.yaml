@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: drt2026-client-review
+    runtime: static
+    buildCommand: bash build.sh
+    staticPublishPath: public
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+    routes:
+      - type: redirect
+        source: /
+        destination: /drt2026/
